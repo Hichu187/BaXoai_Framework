@@ -1,4 +1,3 @@
-using Sirenix.OdinInspector;
 using UnityEngine;
 using Vertx.Debugging;
 
@@ -7,8 +6,8 @@ namespace BaXoai
     [RequireComponent(typeof(RectTransform))]
     public class LCollectPreview : MonoCached
     {
-        [Title("Reference")]
-        [SerializeField, AssetsOnly] LCollectConfig _config;
+        [Header("Reference")]
+        [SerializeField] LCollectConfig _config;
         [SerializeField] Color _colorStart = Color.green;
         [SerializeField] Color _colorEnd = Color.red;
 

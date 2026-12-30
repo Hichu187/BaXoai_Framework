@@ -1,5 +1,4 @@
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace BaXoai
@@ -10,12 +9,10 @@ namespace BaXoai
 
         [SerializeField] protected bool _keepEnd = true;
 
-        [HideIf("@_keepEnd")]
         [SerializeField] protected Vector3 _valueEnd;
 
         [SerializeField] protected bool _keepStart = false;
 
-        [HideIf("@_keepStart")]
         [SerializeField] protected Vector3 _valueStart;
     }
 }

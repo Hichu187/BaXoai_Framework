@@ -1,12 +1,10 @@
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace BaXoai
 {
     public class AnimationSequenceStepTransformMove : AnimationSequenceStepTransform
     {
-        [VerticalGroup("Value")]
         [SerializeField] private bool _snapping = false;
 
         public override string DisplayName { get { return $"{(_isSelf ? "Transform (This)" : _owner)}: DOLocalMove"; } }

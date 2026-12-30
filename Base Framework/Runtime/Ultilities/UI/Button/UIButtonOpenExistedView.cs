@@ -1,5 +1,4 @@
 using Cysharp.Threading.Tasks;
-using Sirenix.OdinInspector;
 using System;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
@@ -8,7 +7,7 @@ namespace BaXoai
 {
     public class UIButtonOpenExistedView : UIButtonBase
     {
-        [Title("Config")]
+        [Header("Config")]
         [SerializeField] protected View _view;
         [SerializeField] GameObject _notice;
         public event Action<View> eventViewOpened;

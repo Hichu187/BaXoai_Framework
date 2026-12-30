@@ -1,5 +1,4 @@
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.Events;
 
@@ -9,7 +8,7 @@ namespace BaXoai
     {
         [SerializeField] private bool _isInserted;
 
-        [Min(0f), ShowIf("@_isInserted")]
+        [Min(0f)]
         [SerializeField] private float _insertTime;
 
         [SerializeField] private UnityEvent _callback;

@@ -1,12 +1,10 @@
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace BaXoai
 {
     public class AnimationSequenceStepTransformRotate : AnimationSequenceStepTransform
     {
-        [VerticalGroup("Value")]
         [SerializeField] private RotateMode _rotateMode = RotateMode.Fast;
 
         public override string DisplayName { get { return $"{(_isSelf ? "Transform (This)" : _owner)}: DOLocalRotate"; } }

@@ -82,21 +82,6 @@ Unity → *Project Settings* → *Player* → *Scripting Define Symbols*
 
 ---
 
-## 🧩 Odin Integration
-
-1. Install Odin Inspector  
-2. Add define:
-```
-ODIN_INSPECTOR
-```
-3. Features unlocked:
-- Enhanced inspectors  
-- Serialized ScriptableObjects  
-- Editor tooling  
-- Additional helpers under `Integrations/Odin/`
-
----
-
 ## 🎮 DOTween Integration
 
 1. Install DOTween  
@@ -125,7 +110,6 @@ BaXoai_Framework/
 ├── Editor/
 │
 └── Integrations/
-    ├── Odin/
     └── DOTween/
 ```
 

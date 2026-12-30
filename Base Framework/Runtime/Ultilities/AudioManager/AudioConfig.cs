@@ -1,4 +1,3 @@
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace BaXoai
@@ -10,8 +9,7 @@ namespace BaXoai
         [SerializeField] AudioType _type;
         [SerializeField] bool _is3D;
 
-        [ShowIf("@_is3D")]
-        [MinMaxSlider(0f, 200f, ShowFields = true)]
+        [MinMaxRange(0f, 200f)]
         [SerializeField] Vector2 _distance = new Vector2(1f, 10f);
 
         [Range(0f, 1f)]

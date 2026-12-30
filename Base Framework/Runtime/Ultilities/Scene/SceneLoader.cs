@@ -1,6 +1,5 @@
 ﻿using UnityEngine;
 using UnityEngine.SceneManagement;
-using Sirenix.OdinInspector;
 using UnityEngine.Events;
 using UnityEngine.UI;
 using Cysharp.Threading.Tasks;
@@ -17,22 +16,22 @@ namespace BaXoai
     {
         private static readonly float s_loadSceneProgressMax = 0.7f;
 
-        [Title("UI")]
+        [Header("UI")]
         [SerializeField] private Slider _progressSlider;
 
-        [Title("Event")]
+        [Header("Event")]
         [SerializeField] private UnityEvent _onFadeInStart;
         [SerializeField] private UnityEvent _onFadeInEnd;
         [SerializeField] private UnityEvent _onFadeOutStart;
         [SerializeField] private UnityEvent _onFadeOutEnd;
         [SerializeField] private UnityEvent<float> _onLoadProgress;
 
-        [Title("Config")]
+        [Header("Config")]
         [SerializeField] private float _fadeInDuration = 0.4f;
         [SerializeField] private float _fadeOutDuration = 0.4f;
         [SerializeField] private float _loadMinDuration = 1f;
 
-        [SerializeField, MinMaxSlider(0f, 5f, true)]
+        [SerializeField, MinMaxRange(0f, 5f)]
         private Vector2 _fakeLoadDurationRange = new Vector2(1f, 2.5f);
 
         [SerializeField] private LoadingMode _loadingMode = LoadingMode.FakeThenReal;

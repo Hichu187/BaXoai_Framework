@@ -1,5 +1,4 @@
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.UI;
 
@@ -7,7 +6,6 @@ namespace BaXoai
 {
     public class AnimationSequenceStepGraphicColor : AnimationSequenceStepAction<Graphic>
     {
-        [ShowIf("@_changeStartValue")]
         [SerializeField] private Color _valueStart = Color.white;
 
         [SerializeField] private Color _value = Color.white;

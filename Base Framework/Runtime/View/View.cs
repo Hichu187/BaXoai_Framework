@@ -1,7 +1,6 @@
 using UnityEngine;
 using DG.Tweening;
 using UnityEngine.Events;
-using Sirenix.OdinInspector;
 using Cysharp.Threading.Tasks;
 using System.Threading;
 
@@ -10,38 +9,29 @@ namespace BaXoai
     [RequireComponent(typeof(CanvasGroup))]
     public class View : MonoCached
     {
-        [Title("Config")]
-        [MinValue(0f)]
+        [Header("Config")]
+        [Min(0f)]
         [SerializeField] private float _openDuration = 0.3f;
 
-        [MinValue(0f)]
+        [Min(0f)]
         [SerializeField] private float _closeDuration = 0.3f;
 
-        [FoldoutGroup("Extra", Expanded = false)]
-        [ListDrawerSettings(ListElementLabelName = "displayName")]
-        [SerializeReference] private ViewExtra[] _extras = new ViewExtra[0];
+        [Header("Extra")]
+        [SerializeReference, SubclassSelector] private ViewExtra[] _extras = new ViewExtra[0];
 
-        [FoldoutGroup("Extra")]
         [SerializeField] private bool _hideOnBlock = false;
 
-        [FoldoutGroup("Transition", Expanded = false)]
+        [Header("Transition")]
         [SerializeField] private ViewTransitionEntity[] _transitionEntities;
 
-        [FoldoutGroup("Event", Expanded = false)]
+        [Header("Event")]
         [SerializeField] private UnityEvent _onOpenStart;
-        [FoldoutGroup("Event")]
         [SerializeField] private UnityEvent _onOpenEnd;
-        [FoldoutGroup("Event")]
         [SerializeField] private UnityEvent _onCloseStart;
-        [FoldoutGroup("Event")]
         [SerializeField] private UnityEvent _onCloseEnd;
-        [FoldoutGroup("Event")]
         [SerializeField] private UnityEvent _onShowStart;
-        [FoldoutGroup("Event")]
         [SerializeField] private UnityEvent _onShowEnd;
-        [FoldoutGroup("Event")]
         [SerializeField] private UnityEvent _onHideStart;
-        [FoldoutGroup("Event")]
         [SerializeField] private UnityEvent _onHideEnd;
 
         private CancellationTokenSource _cancelToken;
@@ -88,8 +78,7 @@ namespace BaXoai
 
         #region Function -> Private
 
-        [FoldoutGroup("Transition")]
-        [Button]
+        [ContextMenu("Get Transition Entities")]
         private void GetTransitionEntities()
         {
             _transitionEntities = GetComponentsInChildren<ViewTransitionEntity>(true);

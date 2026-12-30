@@ -1,16 +1,15 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using DG.Tweening;
-using Sirenix.OdinInspector;
 
 namespace BaXoai
 {
     public class UIGraphicScale : MonoBehaviour, IPointerDownHandler, IPointerEnterHandler, IPointerUpHandler, IPointerExitHandler, IPointerClickHandler
     {
-        [Title("Reference")]
+        [Header("Reference")]
         [SerializeField] Transform _tfTarget;
 
-        [Title("Config")]
+        [Header("Config")]
         [SerializeField] Vector2 _scaleValue = new Vector2(1f, 0.9f);
         [Min(0.1f)]
         [SerializeField] float _scaleSpeed = 1f;

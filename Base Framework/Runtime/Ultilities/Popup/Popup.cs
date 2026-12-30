@@ -1,14 +1,13 @@
 using UnityEngine;
 using DG.Tweening;
 using UnityEngine.Events;
-using Sirenix.OdinInspector;
 
 namespace BaXoai
 {
     [RequireComponent(typeof(CanvasGroup))]
     public sealed class Popup : MonoCached
     {
-        [Title("Config")]
+        [Header("Config")]
         [SerializeField, Min(0.01f)] float _openDuration = 0.2f;
         [SerializeField, Min(0.01f)] float _closeDuration = 0.2f;
         [SerializeField] bool _isLocked = false;
@@ -16,19 +15,15 @@ namespace BaXoai
 
         [Space]
 
-        [FoldoutGroup("Animation", Expanded = false)]
-        [ListDrawerSettings(ListElementLabelName = "displayName", AddCopiesLastElement = true)]
-        [SerializeReference] PopupAnimation[] _animations = new PopupAnimation[0];
+        [Header("Animation")]
+        [SerializeReference, SubclassSelector] PopupAnimation[] _animations = new PopupAnimation[0];
 
         [Space]
 
-        [FoldoutGroup("Event", Expanded = false)]
+        [Header("Event")]
         [SerializeField] UnityEvent _onOpenStart;
-        [FoldoutGroup("Event")]
         [SerializeField] UnityEvent _onOpenEnd;
-        [FoldoutGroup("Event")]
         [SerializeField] UnityEvent _onCloseStart;
-        [FoldoutGroup("Event")]
         [SerializeField] UnityEvent _onCloseEnd;
 
         bool _isOpening = false;
@@ -195,7 +190,7 @@ namespace BaXoai
 #endif
         }
 
-        [Button]
+        [ContextMenu("Setup Rect Transform")]
         private void SetupRectTransform()
         {
             RectTransform rect = GetComponent<RectTransform>();

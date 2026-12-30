@@ -1,11 +1,10 @@
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace BaXoai
 {
     public class LFactory : ScriptableObjectSingleton<LFactory>
     {
-        [Title("Scene Loader")]
+        [Header("Scene Loader")]
         [SerializeField] GameObject _sceneLoaderPrefab;
 
         public static GameObject sceneLoaderPrefab => instance._sceneLoaderPrefab;

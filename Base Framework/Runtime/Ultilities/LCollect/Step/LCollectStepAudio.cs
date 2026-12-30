@@ -1,16 +1,14 @@
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace BaXoai
 {
     public class LCollectStepAudio : LCollectStep
     {
-        [SerializeField, HorizontalGroup]
+        [SerializeField]
         private bool _isInserted;
 
-        [HorizontalGroup]
-        [SerializeField, Min(0f), ShowIf("@_isInserted")]
+        [SerializeField, Min(0f)]
         private float _insertTime;
 
         [SerializeField]

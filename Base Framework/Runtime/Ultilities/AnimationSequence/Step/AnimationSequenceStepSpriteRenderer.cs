@@ -1,12 +1,10 @@
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace BaXoai
 {
     public class AnimationSequenceStepSpriteRenderer : AnimationSequenceStepAction<SpriteRenderer>
     {
-        [ShowIf("@_changeStartValue")]
         [SerializeField] private Color _valueStart = Color.white;
 
         [SerializeField] private Color _value = Color.white;

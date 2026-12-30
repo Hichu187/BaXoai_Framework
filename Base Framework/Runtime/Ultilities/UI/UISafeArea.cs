@@ -1,4 +1,3 @@
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace BaXoai
@@ -12,7 +11,7 @@ namespace BaXoai
     /// </summary>
     public class UISafeArea : MonoBehaviour
     {
-        [Title("Config")]
+        [Header("Config")]
         [SerializeField] bool _conformX = true;  // Conform to screen safe area on X-axis (default true, disable to ignore)
         [SerializeField] bool _conformY = true;  // Conform to screen safe area on Y-axis (default true, disable to ignore)
 

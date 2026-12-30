@@ -1,4 +1,3 @@
-using Sirenix.OdinInspector;
 using UnityEngine;
 using UnityEngine.EventSystems;
 
@@ -6,7 +5,7 @@ namespace BaXoai
 {
     public class UIButtonSfx : MonoBehaviour, IPointerDownHandler
     {
-        [Title("Config")]
+        [Header("Config")]
         [SerializeField] AudioConfig _sfxOverride;
 
         void IPointerDownHandler.OnPointerDown(PointerEventData eventData)

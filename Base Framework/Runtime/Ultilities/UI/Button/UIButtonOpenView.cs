@@ -1,5 +1,4 @@
 using Cysharp.Threading.Tasks;
-using Sirenix.OdinInspector;
 using System;
 using UnityEngine;
 using UnityEngine.AddressableAssets;
@@ -8,7 +7,7 @@ namespace BaXoai
 {
     public class UIButtonOpenView : UIButtonBase
     {
-        [Title("Config")]
+        [Header("Config")]
         [SerializeField] protected AssetReferenceGameObject _view;
 
         public event Action<View> eventViewOpened;

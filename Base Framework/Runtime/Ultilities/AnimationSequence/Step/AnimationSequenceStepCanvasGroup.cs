@@ -1,12 +1,11 @@
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace BaXoai
 {
     public class AnimationSequenceStepCanvasGroup : AnimationSequenceStepAction<CanvasGroup>
     {
-        [Range(0f, 1f), ShowIf("@_changeStartValue")]
+        [Range(0f, 1f)]
         [SerializeField] private float _alphaStart = 0.0f;
 
         [Range(0f, 1f)]

@@ -1,5 +1,4 @@
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using System;
 using UnityEngine;
 using UnityEngine.UI;
@@ -35,29 +34,23 @@ namespace BaXoai
             Pause = 1 << 2,
         }
 
-        [Title("Steps")]
-        [ListDrawerSettings(ShowIndexLabels = false, OnBeginListElementGUI = "BeginDrawListElement", OnEndListElementGUI = "EndDrawListElement", AddCopiesLastElement = true)]
-        [SerializeReference] AnimationSequenceStep[] _steps = new AnimationSequenceStep[0];
+        [Header("Steps")]
+        [SerializeReference, SubclassSelector] AnimationSequenceStep[] _steps = new AnimationSequenceStep[0];
 
-        [Title("Settings")]
+        [Header("Settings")]
         [SerializeField] private bool _isAutoKill = true;
 
         [SerializeField] private ActionOnEnable _actionOnEnable;
 
         [SerializeField] private ActionOnDisable _actionOnDisable;
 
-        [MinValue(-1), HorizontalGroup("Loop")]
+        [Min(-1)]
         [SerializeField] private int _loopCount;
 
-        [ShowIf("@_loopCount != 0"), HorizontalGroup("Loop"), LabelWidth(75.0f)]
         [SerializeField] private LoopType _loopType;
 
-        [HorizontalGroup("Update")]
-        [InlineButton("@_isIndependentUpdate = true", Label = "Timescale Based", ShowIf = ("@_isIndependentUpdate == false"))]
-        [InlineButton("@_isIndependentUpdate = false", Label = "Independent Update", ShowIf = ("@_isIndependentUpdate == true"))]
         [SerializeField] protected UpdateType _updateType = UpdateType.Normal;
 
-        [HideInInspector]
         [SerializeField] protected bool _isIndependentUpdate = false;
 
         [SerializeField] private float _delay;
@@ -155,8 +148,7 @@ namespace BaXoai
             _sequence.SetUpdate(_updateType, _isIndependentUpdate);
         }
 
-        [ButtonGroup(Order = -1, ButtonHeight = 25)]
-        [Button(Name = "", Icon = SdfIconType.PlayFill)]
+        [ContextMenu("Play")]
         public void Play()
         {
 #if UNITY_EDITOR
@@ -182,23 +174,20 @@ namespace BaXoai
 
 #if UNITY_EDITOR
 
-        [ButtonGroup]
-        [Button(Name = "", Icon = SdfIconType.SkipStartFill)]
-        private void PlayBackward()
+        [ContextMenu("Play Backward")]
+        internal void PlayBackward()
         {
             _sequence?.PlayBackwards();
         }
 
-        [ButtonGroup]
-        [Button(Name = "", Icon = SdfIconType.SkipEndFill)]
-        private void PlayFoward()
+        [ContextMenu("Play Foward")]
+        internal void PlayFoward()
         {
             _sequence?.PlayForward();
         }
 
-        [ButtonGroup]
-        [Button(Name = "", Icon = SdfIconType.StopFill)]
-        private void Stop()
+        [ContextMenu("Stop")]
+        internal void Stop()
         {
             DG.DOTweenEditor.DOTweenEditorPreview.Stop(true);
 
@@ -206,28 +195,16 @@ namespace BaXoai
             _sequence = null;
         }
 
-        [ButtonGroup]
-        [Button(Name = "", Icon = SdfIconType.SkipBackwardFill)]
-        private void Rewind()
+        [ContextMenu("Rewind")]
+        internal void Rewind()
         {
             _sequence?.Rewind();
         }
 
-        [ButtonGroup]
-        [Button(Name = "", Icon = SdfIconType.SkipForwardFill)]
-        private void Complete()
+        [ContextMenu("Complete")]
+        internal void Complete()
         {
             _sequence?.Complete();
-        }
-
-        private void BeginDrawListElement(int index)
-        {
-            Sirenix.Utilities.Editor.SirenixEditorGUI.BeginBox(_steps[index].DisplayName);
-        }
-
-        private void EndDrawListElement(int index)
-        {
-            Sirenix.Utilities.Editor.SirenixEditorGUI.EndBox();
         }
 
 #endif

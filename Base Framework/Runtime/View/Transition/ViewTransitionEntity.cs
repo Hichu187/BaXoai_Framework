@@ -1,20 +1,18 @@
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace BaXoai
 {
     public class ViewTransitionEntity : MonoCached
     {
-        [Title("Config")]
+        [Header("Config")]
         [Range(0.1f, 1f)]
         [SerializeField] private float _duration = 1f;
 
-        [CustomValueDrawer("GUIDrawInsertTime")]
+        [Range(0f, 1f)]
         [SerializeField] private float _insertTime = 0f;
 
-        [ListDrawerSettings(AddCopiesLastElement = true, ListElementLabelName = "displayName")]
-        [SerializeReference] private ViewTransition[] _transitions = new ViewTransition[0];
+        [SerializeReference, SubclassSelector] private ViewTransition[] _transitions = new ViewTransition[0];
 
         RectTransform _rectTransform;
 

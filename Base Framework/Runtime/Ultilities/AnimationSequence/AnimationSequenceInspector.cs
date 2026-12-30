@@ -7,34 +7,39 @@ using UnityEngine;
 namespace BaXoai
 {
     [CustomEditor(typeof(AnimationSequence))]
-    public class AnimationSequenceInspector : Sirenix.OdinInspector.Editor.OdinEditor
+    public class AnimationSequenceInspector : UnityEditor.Editor
     {
-        protected override void OnEnable()
+        private void OnEnable()
         {
-            base.OnEnable();
-
             EditorApplication.playModeStateChanged += EditorApplication_PlayModeStateChanged;
-
-#if UNITY_2021_1_OR_NEWER
             UnityEditor.SceneManagement.PrefabStage.prefabSaving += PrefabStage_PrefabSaving;
-#else
-            UnityEditor.Experimental.SceneManagement.PrefabStage.prefabSaving += PrefabStage_PrefabSaving;
-#endif
         }
 
-        protected override void OnDisable()
+        private void OnDisable()
         {
-            base.OnDisable();
-
             EditorApplication.playModeStateChanged -= EditorApplication_PlayModeStateChanged;
-
-#if UNITY_2021_1_OR_NEWER
             UnityEditor.SceneManagement.PrefabStage.prefabSaving -= PrefabStage_PrefabSaving;
-#else
-            UnityEditor.Experimental.SceneManagement.PrefabStage.prefabSaving -= PrefabStage_PrefabSaving;
-#endif
 
             DOTweenEditorPreview.Stop(true);
+        }
+
+        public override void OnInspectorGUI()
+        {
+            var sequence = (AnimationSequence)target;
+
+            using (new EditorGUILayout.HorizontalScope())
+            {
+                if (GUILayout.Button(EditorGUIUtility.IconContent("PlayButton"), GUILayout.Height(25))) sequence.Play();
+                if (GUILayout.Button(EditorGUIUtility.IconContent("Animation.PrevKey"), GUILayout.Height(25))) sequence.PlayBackward();
+                if (GUILayout.Button(EditorGUIUtility.IconContent("Animation.NextKey"), GUILayout.Height(25))) sequence.PlayFoward();
+                if (GUILayout.Button(EditorGUIUtility.IconContent("PreMatQuad"), GUILayout.Height(25))) sequence.Stop();
+                if (GUILayout.Button(EditorGUIUtility.IconContent("Animation.FirstKey"), GUILayout.Height(25))) sequence.Rewind();
+                if (GUILayout.Button(EditorGUIUtility.IconContent("Animation.LastKey"), GUILayout.Height(25))) sequence.Complete();
+            }
+
+            EditorGUILayout.Space();
+
+            DrawDefaultInspector();
         }
 
         private void EditorApplication_PlayModeStateChanged(PlayModeStateChange stateChanged)

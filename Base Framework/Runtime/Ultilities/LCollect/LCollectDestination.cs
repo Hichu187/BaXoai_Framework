@@ -1,4 +1,3 @@
-using Sirenix.OdinInspector;
 using System;
 using UnityEngine;
 
@@ -6,10 +5,10 @@ namespace BaXoai
 {
     public class LCollectDestination : MonoCached
     {
-        [Title("Reference")]
+        [Header("Reference")]
         [SerializeField] Transform _target;
 
-        [Title("Config")]
+        [Header("Config")]
         [SerializeField] LCollectConfig _config;
 
         public event Action<int> eventReturnBegin;

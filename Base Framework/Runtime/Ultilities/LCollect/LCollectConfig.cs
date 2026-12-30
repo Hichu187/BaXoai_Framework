@@ -1,4 +1,3 @@
-using Sirenix.OdinInspector;
 using System.Collections.Generic;
 using UnityEngine;
 
@@ -7,28 +6,23 @@ namespace BaXoai
     [System.Serializable]
     public class LCollectConfig : ScriptableObject
     {
-        [Title("Spawn")]
-        [AssetsOnly]
+        [Header("Spawn")]
         [SerializeField] GameObject _spawnPrefab;
         [SerializeField] float _spawnDuration = 0.5f;
 
-        [FoldoutGroup("SpawnSample", GroupName = "Spawn Sample (in pixel unit)", Expanded = false)]
+        [Header("Spawn Sample (in pixel unit)")]
         [SerializeField] List<Vector3> _spawnSamplePositions;
 
-        [FoldoutGroup("SpawnSample")]
         [SerializeField] int _spawnSampleCount = 10;
 
-        [FoldoutGroup("SpawnSample")]
         [SerializeField] float _spawnSampleRadius = 100.0f;
 
-        [Title("Spawn Count")]
+        [Header("Spawn Count")]
         [SerializeField] int[] _spawnCountInput;
-        [VerticalGroup("SpawnCount")]
         [SerializeField] int[] _spawnCountOutput;
 
-        [Title("Step")]
-        [ListDrawerSettings(ShowIndexLabels = false, OnBeginListElementGUI = "BeginDrawListElement", OnEndListElementGUI = "EndDrawListElement")]
-        [SerializeReference] LCollectStep[] _steps;
+        [Header("Step")]
+        [SerializeReference, SubclassSelector] LCollectStep[] _steps;
 
         public GameObject spawnPrefab { get { return _spawnPrefab; } }
         public float spawnDuration { get { return _spawnDuration; } }
@@ -40,7 +34,7 @@ namespace BaXoai
 
 #if UNITY_EDITOR
 
-        [Button("Pure Random", Icon = SdfIconType.Dice3Fill), HorizontalGroup("SpawnSample/Random")]
+        [ContextMenu("Pure Random")]
         private void RandomSpawnSamplePosition()
         {
             _spawnSamplePositions = new List<Vector3>();
@@ -51,7 +45,7 @@ namespace BaXoai
             }
         }
 
-        [Button("Halton Random", Icon = SdfIconType.Dice5Fill), HorizontalGroup("SpawnSample/Random")]
+        [ContextMenu("Halton Random")]
         private void RandomSpawnSamplePositionHalton()
         {
             _spawnSamplePositions = new List<Vector3>();
@@ -71,7 +65,7 @@ namespace BaXoai
             }
         }
 
-        [Button, VerticalGroup("SpawnCount")]
+        [ContextMenu("Validate Spawn Count")]
         private void ValidateSpawnCount()
         {
             Validate(_spawnCountInput);
@@ -91,16 +85,6 @@ namespace BaXoai
                     last = arr[i];
                 }
             }
-        }
-
-        private void BeginDrawListElement(int index)
-        {
-            Sirenix.Utilities.Editor.SirenixEditorGUI.BeginBox(_steps[index].displayName);
-        }
-
-        private void EndDrawListElement(int index)
-        {
-            Sirenix.Utilities.Editor.SirenixEditorGUI.EndBox();
         }
 
 #endif

@@ -1,5 +1,4 @@
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using System;
 using UnityEngine;
 
@@ -18,9 +17,7 @@ namespace BaXoai
 
         [Space]
 
-        [ShowIf("@_journey == Journey.Spawn")]
         [SerializeField] protected bool _startAtCenter;
-        [ShowIf("@_journey == Journey.Spawn && !_startAtCenter")]
         [SerializeField] protected Vector3 _startOffset;
 
         protected override Tween GetTween(LCollectItem item)

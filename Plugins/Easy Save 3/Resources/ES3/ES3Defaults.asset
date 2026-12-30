@@ -31,13 +31,11 @@ MonoBehaviour:
     assemblyNames:
     - BaXoai
     - Assembly-CSharp
-    - OdinSerializer
     - FPSAnimationFramework.Runtime
     - ES3
     - UniTask
     - Vertx.Debugging.Runtime
     - KAnimationCore.Editor
-    - Sirenix.OdinInspector.Modules.Unity.Addressables
     - UniTask.Linq
     - Coffee.SoftMaskForUGUI
     - DOTween.Modules
@@ -56,7 +54,6 @@ MonoBehaviour:
     - UniTask.Editor
     - ScriptableWidget.Runtime
     - DOTweenPro.EditorScripts
-    - Sirenix.OdinInspector.Modules.UnityMathematics
     - UMotionSourceApplication
     - RecoilAnimation.Runtime
     - Analytics

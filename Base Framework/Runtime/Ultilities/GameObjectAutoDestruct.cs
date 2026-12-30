@@ -1,5 +1,4 @@
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using System;
 using UnityEngine;
 
@@ -7,7 +6,7 @@ namespace BaXoai
 {
     public class GameObjectAutoDestruct : MonoCached
     {
-        [Title("Config")]
+        [Header("Config")]
         [SerializeField] float _delay = 0f;
         [SerializeField] bool _deactiveOnly = false;
 

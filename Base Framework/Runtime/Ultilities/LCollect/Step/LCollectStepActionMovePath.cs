@@ -1,5 +1,4 @@
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace BaXoai
@@ -7,7 +6,6 @@ namespace BaXoai
     public class LCollectStepActionMovePath : LCollectStepActionMove
     {
         [SerializeField] PathType _pathType;
-        [ValidateInput("CheckPoints", "Path Type: Cubic Bezier - Control points must be 2")]
         [SerializeField] Vector3[] _points;
 
         public override string displayName { get { return "Move Path"; } }

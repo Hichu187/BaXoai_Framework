@@ -1,5 +1,4 @@
 using DG.Tweening;
-using Sirenix.OdinInspector;
 using UnityEngine;
 
 namespace BaXoai
@@ -10,12 +9,12 @@ namespace BaXoai
 
         [SerializeField] private bool _keepEnd = true;
 
-        [HideIf("@_keepEnd"), Range(0f, 1f)]
+        [Range(0f, 1f)]
         [SerializeField] private float _alphaEnd;
 
         [SerializeField] private bool _keepStart = false;
 
-        [HideIf("@_keepStart"), Range(0f, 1f)]
+        [Range(0f, 1f)]
         [SerializeField] private float _alphaStart;
 
         public override string displayName { get { return "Canvas Group"; } }

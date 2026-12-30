@@ -28,7 +28,7 @@ All source lives under `Base Framework/Runtime/`:
 - **Ultilities/** — Audio, Scene loading, Popup dialogs, Button animations, SpringMotion, CoroutineRunner
 - **Diagnostics/** — `LDebug.cs` generic-type-aware logging
 - `Editor/` — Editor tools and ScriptableObject factory utilities
-- `Plugins/` — Bundled third-party: Easy Save 3, DOTween, Odin Inspector
+- `Plugins/` — Bundled third-party: Easy Save 3, DOTween
 
 ### Key Dependencies
 
@@ -38,9 +38,10 @@ All source lives under `Base Framework/Runtime/`:
 | DOTween | Tween animations in View system | Yes |
 | UniTask | async/await throughout | Yes |
 | Unity Addressables | Asset loading | Yes |
-| Odin Inspector | Editor attributes (optional compile symbol) | No |
 
-Optional scripting define symbols: `ODIN_INSPECTOR`, `DOTWEEN`
+Optional scripting define symbols: `DOTWEEN`
+
+**No Odin Inspector.** Inspector tooling uses only built-in Unity attributes (`Header`, `Min`, `Range`, `ContextMenu`) plus the framework's own `[SubclassSelector]` (type picker for `[SerializeReference]` fields) and `[MinMaxRange(min, max)]` (Vector2 min-max slider), defined in `Runtime/Core/InspectorAttributes.cs` with drawers in `Editor/InspectorDrawers.cs`. Do not add Sirenix/Odin dependencies.
 
 ### Core Patterns
 

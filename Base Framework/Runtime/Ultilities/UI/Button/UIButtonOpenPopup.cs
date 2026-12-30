@@ -1,4 +1,3 @@
-using Sirenix.OdinInspector;
 using System;
 using UnityEngine;
 
@@ -6,7 +5,7 @@ namespace BaXoai
 {
     public class UIButtonOpenPopup : UIButtonBase
     {
-        [Title("Config")]
+        [Header("Config")]
         [SerializeField] private GameObject _popup;
 
         public event Action<Popup> eventSpawnPopup;
