@@ -2,23 +2,10 @@
 using System;
 using System.Linq;
 using UnityEditor;
-using UnityEditor.ProjectWindowCallback;
 using UnityEngine;
 
 namespace BaXoai.Editor
 {
-    internal class EndNameEdit : EndNameEditAction
-    {
-        #region implemented abstract members of EndNameEditAction
-
-        public override void Action(int instanceId, string pathName, string resourceFile)
-        {
-            AssetDatabase.CreateAsset(EditorUtility.InstanceIDToObject(instanceId), AssetDatabase.GenerateUniqueAssetPath(pathName));
-        }
-
-        #endregion
-    }
-
     /// <summary>
     /// Scriptable object window.
     /// </summary>
@@ -67,12 +54,7 @@ namespace BaXoai.Editor
                 if (GUILayout.Button(_types[i].Name))
                 {
                     var asset = ScriptableObject.CreateInstance(_types[i]);
-                    ProjectWindowUtil.StartNameEditingIfProjectWindowExists(
-                        asset.GetInstanceID(),
-                        ScriptableObject.CreateInstance<EndNameEdit>(),
-                        string.Format("{0}.asset", _names[i]),
-                        AssetPreview.GetMiniThumbnail(asset),
-                        null);
+                    ProjectWindowUtil.CreateAsset(asset, string.Format("{0}.asset", _names[i]));
 
                     Close();
                 }
